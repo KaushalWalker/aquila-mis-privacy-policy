@@ -1,208 +1,492 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Privacy Policy - Aquila MIS</title>
-
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Privacy Policy — Aquila Portal</title>
     <style>
+        :root {
+            --navy-950: #0a1633;
+            --navy-900: #11234d;
+            --blue-600: #1d4ed8;
+            --slate-900: #0f172a;
+            --slate-700: #334155;
+            --slate-500: #64748b;
+            --slate-200: #e2e8f0;
+            --bg-page: #f1f5f9;
+            --bg-card: #ffffff;
+            --accent-lime: #84cc16;
+        }
+
         * {
             box-sizing: border-box;
         }
 
+        html {
+            scroll-behavior: smooth;
+        }
+
         body {
-            font-family: Arial, sans-serif;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
             line-height: 1.7;
             margin: 0;
-            background: #f5f7fa;
-            color: #333;
+            background: var(--bg-page);
+            color: var(--slate-700);
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, var(--navy-950) 0%, var(--navy-900) 100%);
+            color: #ffffff;
+            padding: 44px 20px 68px;
+        }
+
+        .hero-inner {
+            max-width: 920px;
+            margin: 0 auto;
+        }
+
+        .brand-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            color: #e2e8f0;
+            padding: 5px 14px;
+            border-radius: 999px;
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: 0.02em;
+            margin-bottom: 14px;
+        }
+
+        .brand-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--accent-lime);
+        }
+
+        .hero h1 {
+            margin: 0 0 8px;
+            font-size: 34px;
+            font-weight: 700;
+            color: #ffffff;
+            letter-spacing: -0.02em;
+        }
+
+        .hero-sub {
+            margin: 0 0 22px;
+            font-size: 15.5px;
+            color: #cbd5e1;
+            max-width: 680px;
+        }
+
+        .meta-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+            gap: 12px;
+        }
+
+        .meta-item {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            border-radius: 10px;
+            padding: 12px 16px;
+        }
+
+        .meta-label {
+            display: block;
+            font-size: 11.5px;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: #94a3b8;
+            margin-bottom: 3px;
+        }
+
+        .meta-value {
+            font-size: 14.5px;
+            font-weight: 600;
+            color: #ffffff;
         }
 
         .container {
-            max-width: 900px;
-            margin: 40px auto;
-            padding: 40px;
-            background: #fff;
-            border-radius: 10px;
-            box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+            max-width: 920px;
+            margin: -36px auto 48px;
+            padding: 36px 40px;
+            background: var(--bg-card);
+            border-radius: 14px;
+            border: 1px solid var(--slate-200);
+            box-shadow: 0 10px 30px rgba(15, 23, 42, 0.07);
         }
 
-        h1, h2 {
-            color: #173b70;
+        .summary-banner {
+            background: #f8fafc;
+            border-left: 4px solid var(--blue-600);
+            border-radius: 8px;
+            padding: 14px 18px;
+            margin-bottom: 28px;
+            font-size: 14.5px;
+            color: var(--slate-700);
         }
 
-        h1 {
-            border-bottom: 2px solid #e5eaf0;
-            padding-bottom: 15px;
+        section {
+            padding-top: 8px;
+            margin-bottom: 26px;
         }
 
-        p, li {
+        h2 {
+            color: var(--slate-900);
+            font-size: 19px;
+            font-weight: 700;
+            margin: 0 0 10px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid var(--slate-200);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .sec-num {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 26px;
+            height: 26px;
+            border-radius: 7px;
+            background: #eff6ff;
+            color: var(--blue-600);
+            font-size: 13px;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        p {
+            margin: 0 0 12px;
             font-size: 15px;
         }
 
+        ul {
+            margin: 8px 0 14px;
+            padding-left: 20px;
+        }
+
+        li {
+            font-size: 15px;
+            margin-bottom: 6px;
+        }
+
         a {
-            color: #2459a6;
+            color: var(--blue-600);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        .contact-card {
+            background: #f8fafc;
+            border: 1px solid var(--slate-200);
+            border-radius: 10px;
+            padding: 20px 22px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 14px 24px;
+            margin-top: 12px;
+        }
+
+        .contact-row strong {
+            display: block;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--slate-500);
+            margin-bottom: 2px;
+        }
+
+        .contact-row span,
+        .contact-row a {
+            font-size: 14.5px;
+            color: var(--slate-900);
+        }
+
+        .contact-row a {
+            color: var(--blue-600);
         }
 
         footer {
-            margin-top: 35px;
+            margin-top: 34px;
             padding-top: 20px;
-            border-top: 1px solid #ddd;
-            color: #777;
-            font-size: 13px;
+            border-top: 1px solid var(--slate-200);
+            color: var(--slate-500);
+            font-size: 13.5px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 10px;
         }
 
-        @media (max-width: 600px) {
+        @media (max-width: 640px) {
+            .hero {
+                padding: 32px 16px 56px;
+            }
+            .hero h1 {
+                font-size: 27px;
+            }
             .container {
-                margin: 15px;
-                padding: 22px;
+                margin: -30px 12px 28px;
+                padding: 22px 18px;
             }
         }
     </style>
 </head>
+<body data-github-repo="">
 
-<body>
+<header class="hero">
+    <div class="hero-inner">
+        <div class="brand-pill">
+            <span class="brand-dot" aria-hidden="true"></span>
+            Aquila Portal &bull; Official Privacy Policy
+        </div>
+        <h1>Privacy Policy</h1>
+        <p class="hero-sub">
+            How <strong>AARAV IT SOLUTIONS LLP (AITS)</strong> handles, secures, and protects information
+            when authorized users access the <strong>Aquila Portal</strong> application.
+        </p>
 
-<div class="container">
+        <div class="meta-grid">
+            <div class="meta-item">
+                <span class="meta-label">Application</span>
+                <span class="meta-value">Aquila Portal</span>
+            </div>
+            <div class="meta-item">
+                <span class="meta-label">Effective Date</span>
+                <span class="meta-value">December 2026</span>
+            </div>
+            <div class="meta-item">
+                <span class="meta-label">Last Committed</span>
+                <span class="meta-value" id="last-committed">December 2026</span>
+            </div>
+        </div>
+    </div>
+</header>
 
-    <h1>Privacy Policy</h1>
+<main class="container">
+    <div class="summary-banner">
+        <strong>Summary:</strong> Aquila Portal is an enterprise business operations portal for authorized personnel.
+        We do <strong>not</strong> sell user data, display third-party advertisements, or use data for behavioral ad tracking.
+    </div>
 
-    <p><strong>Application:</strong> Aquila MIS</p>
-    <p><strong>Effective Date:</strong> [Publication Date]</p>
-    <p><strong>Last Updated:</strong> [Last Updated Date]</p>
+    <section>
+        <h2><span class="sec-num">1</span> Introduction</h2>
+        <p>
+            Welcome to <strong>Aquila Portal</strong>. This Privacy Policy explains how
+            <strong>AARAV IT SOLUTIONS LLP (AITS)</strong> collects, uses, stores, and protects information
+            when authorized users access the Aquila Portal mobile and web application.
+        </p>
+        <p>
+            We are committed to protecting user privacy and handling business and personal information responsibly.
+        </p>
+    </section>
 
-    <h2>1. Introduction</h2>
+    <section>
+        <h2><span class="sec-num">2</span> Information We Collect</h2>
+        <p>
+            To deliver authorized enterprise resource planning (ERP) and management reporting functionality,
+            Aquila Portal processes the following categories of information:
+        </p>
+        <ul>
+            <li><strong>Account and Login Information:</strong> Usernames, user IDs, company selection, and session authentication tokens required to verify authorized access.</li>
+            <li><strong>Employee and User Information:</strong> Role assignments and business user identifiers configured by organization administrators.</li>
+            <li><strong>Business Partner &amp; Operational Records:</strong> Customer, supplier, inventory, item catalog, sales, purchasing, production, and financial data stored within the organization's ERP system.</li>
+            <li><strong>Technical and Diagnostic Information:</strong> Essential connection logs, device/app compatibility metadata, and error logs needed to maintain connectivity and system security.</li>
+        </ul>
+    </section>
 
-    <p>
-        Welcome to Aquila MIS. This Privacy Policy explains how
-        [Legal Company Name] collects, uses, stores and protects
-        information when users access the Aquila MIS application.
-    </p>
+    <section>
+        <h2><span class="sec-num">3</span> How We Use Information</h2>
+        <p>Information is processed strictly for legitimate business and operational purposes, including:</p>
+        <ul>
+            <li>Providing core Aquila Portal application functionality.</li>
+            <li>Authenticating authorized users and enforcing role-based permissions.</li>
+            <li>Displaying live dashboards, inventory status, business partner ledgers, and operational reports.</li>
+            <li>Managing business workflows across sales, purchasing, inventory, production, and finance.</li>
+            <li>Maintaining application security, preventing unauthorized access, and troubleshooting performance.</li>
+        </ul>
+    </section>
 
-    <p>
-        We are committed to protecting user privacy and handling
-        information responsibly.
-    </p>
+    <section>
+        <h2><span class="sec-num">4</span> Data Storage and Security</h2>
+        <p>
+            All communication between the Aquila Portal application and backend servers is encrypted in transit
+            using HTTPS (TLS). Data is stored and processed within controlled enterprise database and server
+            infrastructure protected by technical and organizational safeguards against unauthorized access,
+            disclosure, alteration, or destruction.
+        </p>
+    </section>
 
-    <h2>2. Information We Collect</h2>
+    <section>
+        <h2><span class="sec-num">5</span> Data Sharing</h2>
+        <p>
+            We do not sell, rent, or trade personal or company data to third parties or advertisers.
+            Information may be shared only with authorized infrastructure providers or integrated enterprise
+            systems strictly necessary to operate Aquila Portal under confidentiality and legal obligations.
+        </p>
+    </section>
 
-    <p>
-        Depending on the application's functionality and usage,
-        the application may process the following categories
-        of information:
-    </p>
+    <section>
+        <h2><span class="sec-num">6</span> Third-Party Services</h2>
+        <p>
+            Where Aquila Portal connects to authorized cloud hosting or enterprise ERP backend services,
+            information processing is governed by applicable contractual agreements and respective service
+            security standards.
+        </p>
+    </section>
 
-    <ul>
-        <li>Account and login information.</li>
-        <li>Employee and user information.</li>
-        <li>Business partner and customer information.</li>
-        <li>Sales and transaction records.</li>
-        <li>Business and operational information.</li>
-        <li>Technical information required for application operation.</li>
-    </ul>
+    <section>
+        <h2><span class="sec-num">7</span> Data Retention and Deletion</h2>
+        <p>
+            Information is retained only for as long as necessary to fulfill operational, contractual,
+            and statutory business requirements.
+        </p>
+        <p>
+            User accounts are managed by organization administrators. Users may contact us using the details
+            below to request access to, correction of, or deletion of their account or personal information,
+            subject to applicable legal and audit obligations.
+        </p>
+    </section>
 
-    <p>
-        The actual information collected and processed will depend
-        on the application's configuration and the services used.
-    </p>
+    <section>
+        <h2><span class="sec-num">8</span> User Rights</h2>
+        <p>
+            Depending on applicable laws, users have the right to request access to, correction of,
+            updates to, or deletion of their personal information by contacting our privacy team.
+        </p>
+    </section>
 
-    <h2>3. How We Use Information</h2>
+    <section>
+        <h2><span class="sec-num">9</span> Children's Privacy</h2>
+        <p>
+            Aquila Portal is intended strictly for authorized adult business users aged 18 and older.
+            It is not directed at children under 13 (or the applicable age of digital consent), and we do not
+            knowingly collect information from children.
+        </p>
+    </section>
 
-    <p>Information may be processed for the following purposes:</p>
+    <section>
+        <h2><span class="sec-num">10</span> Changes to This Privacy Policy</h2>
+        <p>
+            We may update this Privacy Policy when application functionality, data practices, or legal
+            requirements change. Any updates will be published on this webpage with an updated revision date.
+        </p>
+    </section>
 
-    <ul>
-        <li>Providing application functionality.</li>
-        <li>Authenticating authorised users.</li>
-        <li>Displaying business information and reports.</li>
-        <li>Managing business operations.</li>
-        <li>Maintaining application security.</li>
-        <li>Troubleshooting and improving application performance.</li>
-    </ul>
+    <section>
+        <h2><span class="sec-num">11</span> Contact Information</h2>
+        <p>
+            For questions, privacy requests, or account deletion inquiries regarding Aquila Portal, please contact:
+        </p>
 
-    <h2>4. Data Storage and Security</h2>
-
-    <p>
-        Information is stored and processed using the infrastructure
-        and services configured by the application operator.
-        Appropriate technical and organisational security measures
-        should be implemented to protect information against
-        unauthorised access, disclosure, alteration or destruction.
-    </p>
-
-    <h2>5. Data Sharing</h2>
-
-    <p>
-        Information may be shared with authorised service providers
-        or business systems where necessary to operate the application.
-        Any such sharing must follow applicable contractual,
-        legal and privacy requirements.
-    </p>
-
-    <h2>6. Third-Party Services</h2>
-
-    <p>
-        The application may integrate with third-party platforms
-        and services. Their processing of information is subject
-        to their respective privacy policies and applicable agreements.
-    </p>
-
-    <h2>7. Data Retention and Deletion</h2>
-
-    <p>
-        Information should be retained only for as long as necessary
-        for the purposes for which it is processed, subject to
-        applicable legal and business requirements.
-    </p>
-
-    <p>
-        Users can contact us using the details below to request
-        access to or deletion of their personal information,
-        subject to applicable legal requirements.
-    </p>
-
-    <h2>8. User Rights</h2>
-
-    <p>
-        Depending on applicable laws, users may have rights to
-        access, correct, update or request deletion of their
-        personal information.
-    </p>
-
-    <h2>9. Children's Privacy</h2>
-
-    <p>
-        Aquila MIS is intended for authorised business users.
-        It is not designed specifically for children.
-    </p>
-
-    <h2>10. Changes to This Privacy Policy</h2>
-
-    <p>
-        We may update this Privacy Policy when application
-        functionality, data practices or legal requirements change.
-        The updated version will be published on this webpage.
-    </p>
-
-    <h2>11. Contact Information</h2>
-
-    <p>
-        For questions or concerns regarding this Privacy Policy,
-        please contact:
-    </p>
-
-    <p>
-        <strong>Company:</strong> [Legal Company Name]<br>
-        <strong>Email:</strong> [Official Privacy Contact Email]<br>
-        <strong>Website:</strong> [Official Website URL]<br>
-        <strong>Address:</strong> [Registered Business Address]
-    </p>
+        <div class="contact-card">
+            <div class="contact-row">
+                <strong>Company</strong>
+                <span>AARAV IT SOLUTIONS LLP (AITS)</span>
+            </div>
+            <div class="contact-row">
+                <strong>Email</strong>
+                <a href="mailto:sales@aitsind.com">sales@aitsind.com</a>
+            </div>
+            <div class="contact-row">
+                <strong>Website</strong>
+                <a href="https://www.aitsind.com" target="_blank" rel="noopener noreferrer">https://www.aitsind.com</a>
+            </div>
+            <div class="contact-row">
+                <strong>Registered Address</strong>
+                <span>605, Ashar Millennia, Kapurbawdi, Thane - 400607, Maharashtra</span>
+            </div>
+        </div>
+    </section>
 
     <footer>
-        © [Year] [Legal Company Name]. All rights reserved.
+        <span>&copy; <span id="copyright-year">2026</span> AARAV IT SOLUTIONS LLP (AITS). All rights reserved.</span>
+        <span>Aquila Portal &bull; Privacy Policy</span>
     </footer>
+</main>
 
-</div>
+<script>
+    (function () {
+        var yearEl = document.getElementById("copyright-year");
+        var currentYear = new Date().getFullYear();
+        if (yearEl && currentYear >= 2026) {
+            yearEl.textContent = String(currentYear);
+        }
+
+        var committedEl = document.getElementById("last-committed");
+
+        function formatDate(dateInput) {
+            var d = new Date(dateInput);
+            if (isNaN(d.getTime())) return null;
+            return d.toLocaleDateString("en-US", {
+                year: "numeric",
+                month: "short",
+                day: "2-digit"
+            });
+        }
+
+        function detectGitHubRepo() {
+            var manualRepo = document.body.getAttribute("data-github-repo");
+            if (manualRepo && manualRepo.indexOf("/") > 0) {
+                return manualRepo.trim();
+            }
+            var host = window.location.hostname || "";
+            if (host.endsWith(".github.io")) {
+                var owner = host.split(".")[0];
+                var parts = window.location.pathname.split("/").filter(Boolean);
+                var repo = parts.length > 0 ? parts[0] : owner + ".github.io";
+                return owner + "/" + repo;
+            }
+            return null;
+        }
+
+        async function loadLastCommittedDate() {
+            var fallback = formatDate(document.lastModified);
+            if (fallback && committedEl) {
+                committedEl.textContent = fallback;
+            }
+
+            var repo = detectGitHubRepo();
+            if (!repo) return;
+
+            var apiCandidates = [
+                "https://api.github.com/repos/" + repo + "/commits?path=index.html&per_page=1",
+                "https://api.github.com/repos/" + repo + "/commits?per_page=1"
+            ];
+
+            for (var i = 0; i < apiCandidates.length; i++) {
+                try {
+                    var res = await fetch(apiCandidates[i], { headers: { "Accept": "application/vnd.github+json" } });
+                    if (!res.ok) continue;
+                    var commits = await res.json();
+                    if (Array.isArray(commits) && commits.length > 0) {
+                        var commitDate = commits[0] && commits[0].commit && commits[0].commit.committer && commits[0].commit.committer.date;
+                        var formatted = formatDate(commitDate);
+                        if (formatted && committedEl) {
+                            committedEl.textContent = formatted;
+                            return;
+                        }
+                    }
+                } catch (e) {
+                    // Keep fallback date if offline or rate-limited
+                }
+            }
+        }
+
+        loadLastCommittedDate();
+    })();
+</script>
 
 </body>
 </html>
